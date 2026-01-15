@@ -1,5 +1,6 @@
 package kr.hhplus.be.server;
 
+import kr.hhplus.be.server.dataplatform.DataPlatformClient;
 import kr.hhplus.be.server.orders.model.Orders;
 import kr.hhplus.be.server.orders.repository.OrderRepository;
 import kr.hhplus.be.server.product.model.Product;
@@ -15,6 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,6 +31,9 @@ public class OrderServiceTests {
 
     @Mock
     private UserService userService;
+
+    @Mock
+    private DataPlatformClient dataPlatformClient;
 
     @InjectMocks
     private OrderService orderService;
@@ -48,6 +53,8 @@ public class OrderServiceTests {
 
         when(userService.subtractPoint(userId, mockProduct.getPrice() * quantity))
                 .thenReturn(mockUser);
+        
+        when(dataPlatformClient.sendOrderData(any(Orders.class))).thenReturn(true);
 
         Orders savedOrder = new Orders(mockUser, mockProduct, quantity);
         when(orderRepository.save(any(Orders.class))).thenReturn(savedOrder);
@@ -58,6 +65,8 @@ public class OrderServiceTests {
         // THEN
         ArgumentCaptor<Orders> orderCaptor = ArgumentCaptor.forClass(Orders.class);
         verify(orderRepository).save(orderCaptor.capture());
+
+        verify(dataPlatformClient, times(1)).sendOrderData(any(Orders.class));
 
         Orders order = orderCaptor.getValue();
         assertEquals(mockUser, order.getUser());
