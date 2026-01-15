@@ -30,6 +30,9 @@ dependencyManagement {
 }
 
 dependencies {
+	// api
+	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0")
+
     // Spring
 	implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")

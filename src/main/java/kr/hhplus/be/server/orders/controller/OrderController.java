@@ -4,9 +4,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
 import kr.hhplus.be.server.orders.service.OrderService;
 import kr.hhplus.be.server.orders.model.OrderRequest;
 
+@Tag(name = "주문/결제 API")
 @RestController
 @RequestMapping("/order")
 public class OrderController {
